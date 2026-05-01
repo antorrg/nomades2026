@@ -1,0 +1,21 @@
+.caption-nav {
+    z-index: 10;
+    background: var(--bg-glass, rgba(255, 255, 255, 0.4));
+    backdrop-filter: var(--blur-glass, blur(10px));
+    -webkit-backdrop-filter: var(--blur-glass, blur(10px));
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    color: black;
+    text-align: left;
+}
+
+.colon-link {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem; /* Espacio pequeño entre "Nomades" y ":" */
+}
+
+/* Opcional: si .colon-link envuelve el enlace al inicio y tiene un comportamiento específico */
+.colon-link a {
+    text-decoration: none;
+}

@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* 1. Habilitamos el modo oscuro por clase en Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Tu paleta de colores de Bootstrap/Sass exportada a Tailwind */
+  --color-primary: hsl(115, 32%, 30%);
+  --color-secondary: hsl(206, 9%, 32%);
+  --color-success: hsl(152, 71%, 24%);
+  --color-info: #0dcaf0;
+  --color-warning: #ffc107;
+  --color-danger: #dc3545;
+  --color-light: #f8f9fa;
+  --color-dark: #212529;
+  
+  /* Colores de marca custom */
+  --color-nomades: hsl(120, 15%, 24%);
+  --color-nomades-navbar: hsl(0, 0%, 21%);
+
+  /* Variables dinámicas dependientes del tema */
+  --color-background: var(--bg-color);
+  --color-foreground: var(--text-color);
+}
+
+/* ==========================================
+   2. SISTEMA DE LIGHT/DARK MODE
+   ========================================== */
+:root {
+  /* LIGHT MODE (por defecto) */
+  --bg-color: #f2f2f2;
+  --text-color: #212529;
+  --bg-image: url("/amarillo11.jpg"); /* Asegúrate de copiar estas imágenes a public/ */
+  
+  /* Glassmorphism Light */
+  --glass-bg: hsla(0, 0%, 100%, 0.5);
+  --glass-blur: blur(5px);
+  --glass-border: #d1d5db;
+  --card-bg: rgba(240, 240, 240, 0.95);
+}
+
+/* DARK MODE activado por clase en html */
+:root.dark {
+  --bg-color: #0f172a; /* Inicio del gradiente dark-blue */
+  --text-color: #f8f9fa;
+  --bg-image: url("/cabañaBackground.webp");
+  
+  /* Glassmorphism Dark */
+  --glass-bg: hsla(0, 0%, 100%, 0.4);
+  --glass-blur: blur(10px);
+  --glass-border: rgba(75, 85, 99, 0.5);
+  --card-bg: hsla(215, 28%, 17%, 0.7);
+}
+
+/* ==========================================
+   3. ESTILOS GLOBALES BÁSICOS
+   ========================================== */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   4. CLASES DE UTILIDAD CUSTOM (Tailwind v4)
+   ========================================== */
+@utility glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+@utility glass-text {
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+/* ==========================================
+   5. COMPONENTES (Estilo Bootstrap)
+   ========================================== */
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-3 py-1.5 rounded-[5px] border-none hover:opacity-90 transition-opacity;
+  }
+  
+  .card-custom {
+    background-color: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    @apply rounded-lg shadow-sm;
+  }
+}
