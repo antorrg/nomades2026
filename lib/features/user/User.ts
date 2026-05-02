@@ -1,6 +1,6 @@
 import envConfig from "@/lib/configs/envConfig";
 import { UuidHandler } from "../../shared/utils/UuidHandler";
-import { UserApplications } from "./applications/UserApplications.js";
+import { UserApplications } from "./applications/UserApplications";
 
 export interface UserProps {
   userId: string;

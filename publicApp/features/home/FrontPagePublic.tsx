@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import type { LandingResults } from '../../../shared/types/landing';
 import Navbar from '../../components/navbar/Navbar';
+import { cookies } from 'next/headers';
 
 type FrontPagePublicProps = {
   publicLand?: LandingResults[];
 }
 
-const FrontPagePublic = ({ publicLand }: FrontPagePublicProps) => {
+const FrontPagePublic = async ({ publicLand }: FrontPagePublicProps) => {
+  const cookieStore = await cookies();
+  const isAuthenticated = cookieStore.has('auth_token');
   const mockFrontPage: LandingResults[] = [
     {
       id: 0,
@@ -31,7 +34,7 @@ const FrontPagePublic = ({ publicLand }: FrontPagePublicProps) => {
 
       {/* Contenido principal por encima de la capa oscura */}
       <div className="relative z-10 flex flex-col min-h-screen">
-        <Navbar />
+        <Navbar isAuthenticated={isAuthenticated} />
         
         <main className="flex-1 flex flex-col items-start justify-end px-4 text-left mt-8 md:mt-12">
           <section className="w-full max-w-3xl">

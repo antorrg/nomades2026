@@ -24,8 +24,8 @@ export const changeRole = z.object({
     role: z.string()
 })
 export const enableDisable = z.object({
-    userId: zBoolean
+    userId: uuidv7(),
 })
 export const uuidValidate = z.object({
-     userId: zBoolean
+     userId: uuidv7(),
 })

@@ -28,7 +28,9 @@ const envConfig = {
 
     // Aquí validamos que DATABASE_URL exista sí o sí para que la app no arranque si falta
     DatabaseUrl: getRequiredEnv('DATABASE_URL'),
-    UserPicture: getStringEnv('USER_PICTURE')
+    UserPicture: getStringEnv('USER_PICTURE'),
+    RootEmail:getStringEnv('ROOT_EMAIL'),
+    RootPass:getStringEnv('ROOT_PASSWORD')
 } as const;
 
 export default envConfig;

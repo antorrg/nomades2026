@@ -1,8 +1,9 @@
 "use server";
 
-import { withErrorHandler } from '../configs/Errors/ErrorHandler';
+import { throwError, withErrorHandler } from '../configs/Errors/ErrorHandler';
 import { Auth } from '../shared/auth/Auth';
 import * as userFeature from '../features/user/index';
+import { ErrorCode } from '../configs/Errors/errorCode';
 
 const adminRoles = [Auth.Roles.DUENO, Auth.Roles.ADMIN];
 const staffRoles = [Auth.Roles.DUENO, Auth.Roles.ADMIN, Auth.Roles.EMPLEADO];
@@ -31,14 +32,16 @@ export async function createUserAction(data: any) {
 export async function updateUseProfileAction(data: any) {
     return await withErrorHandler(async () => {
         // Permitimos también a USUARIO (asumiendo que en las validaciones de negocio puede haber chequeos de ID propio)
-        await Auth.verifySessionAndRole([...staffRoles, Auth.Roles.USUARIO]);
+        const dataAuth = await Auth.verifySessionAndRole([...staffRoles, Auth.Roles.USUARIO]);
+        if(dataAuth.userId!== data.userId){throwError('Solo el propietario puede actualizar su perfil', ErrorCode.ACCESS_DENIED)}
         return await userFeature.updateUseProfile(data);
     }, 'updateUseProfileAction');
 }
 
 export async function changePasswordAction(data: any) {
     return await withErrorHandler(async () => {
-        await Auth.verifySessionAndRole([...staffRoles, Auth.Roles.USUARIO]);
+        const dataAuth =await Auth.verifySessionAndRole([...staffRoles, Auth.Roles.USUARIO]);
+        if(dataAuth.userId!== data.userId){throwError('Solo el propietario puede actualizar su contraseña', ErrorCode.ACCESS_DENIED)}
         return await userFeature.changePassword(data);
     }, 'changePasswordAction');
 }

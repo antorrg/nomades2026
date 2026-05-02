@@ -1,4 +1,4 @@
-import envConfig from './envConfig.js'
+import envConfig from './envConfig'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import pg from 'pg'
 

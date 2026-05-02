@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { throwError, processError, withErrorHandler, AppError, ServerActionError } from './ErrorHandler.js';
-import { ErrorCode } from './errorCode.js';
+import { throwError, processError, withErrorHandler, AppError, ServerActionError } from './ErrorHandler';
+import { ErrorCode } from './errorCode';
 
 describe('ErrorHandler', () => {
     describe('throwError', () => {

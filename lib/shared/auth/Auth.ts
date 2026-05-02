@@ -8,6 +8,7 @@ import { ErrorCode } from '@/lib/configs/Errors/errorCode';
 const EXPIRES_IN = process.env.EXPIRES_IN || '1h';
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key_change_me';
 
+
 export interface JwtPayload {
   userId: string;
   email: string;

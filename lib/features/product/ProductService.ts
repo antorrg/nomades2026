@@ -134,13 +134,13 @@ export class ProductService {
 
 
             await this.productRepository.delete(id)
-            await Promise.all(itemsToDelete.map(i => {this.itemRepository.delete(i.itemId)}))
+            await Promise.all(itemsToDelete.map(i => this.itemRepository.delete(i.itemId)))
 
             if (oldPictureUrl) {
                 await this.syncImageOnUpdate(oldPictureUrl, saver)
             }
             if(oldPicturesArray.length>0){
-                await Promise.allSettled(oldPicturesArray!.map(p => {this.syncImageOnUpdate(p, saver)}))
+                await Promise.allSettled(oldPicturesArray!.map(p => this.syncImageOnUpdate(p, saver)))
             }
 
             return `Product con título: ${message} eliminado exitosamente`

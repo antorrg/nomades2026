@@ -1,7 +1,7 @@
 import pino, { type Logger as PinoLogger } from 'pino'
-import envConfig from './envConfig.js'
-import { fileTransport } from './logger/transports/fileTransport.js'
-import { dbWritableStream, levelToText } from './logger/transports/dbTransport.js'
+import envConfig from './envConfig'
+import { fileTransport } from './logger/transports/fileTransport'
+import { dbWritableStream, levelToText } from './logger/transports/dbTransport'
 
 let logger: PinoLogger
 

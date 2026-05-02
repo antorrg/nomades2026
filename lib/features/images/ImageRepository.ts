@@ -1,8 +1,8 @@
 import { throwError, processAndThrow } from '../../configs/Errors/ErrorHandler'
 import { ErrorCode } from '../../configs/Errors/errorCode'
 import { eq } from 'drizzle-orm'
-import { db } from '../../configs/database.js'
-import { image as imagesSchema } from '../../models/schemas.js'
+import { db } from '../../configs/database'
+import { image as imagesSchema } from '../../models/schemas'
 import { DrizzleBaseRepository } from '@/lib/shared/repositories/BaseRepository'
 
 

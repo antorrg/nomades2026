@@ -2,8 +2,8 @@ import { throwError, processAndThrow } from '../Errors/ErrorHandler'
 import { ErrorCode } from '../Errors/errorCode'
 import { eq, ilike, desc, asc, count } from 'drizzle-orm'
 import { type ILogger, type LoggerUpdate, type ILoggerService, type IPagesOptions, type IActionResponse, type IPaginatedResponse } from './Logger.interfaces.js'
-import { db } from '../database.js'
-import { log } from '../../models/schemas.js'
+import { db } from '../database'
+import { log } from '../../models/schemas'
 
 export class LoggerServiceDb implements ILoggerService<ILogger, LoggerUpdate> {
 

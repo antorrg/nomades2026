@@ -3,11 +3,14 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import "./navbar.css"
-//import ThemeSwitcher from "../"
+import ThemeSwitcher from "../shared/ThemeSwitcher"
 
-const Navbar = () => {
+interface NavbarProps {
+  isAuthenticated?: boolean;
+}
+
+const Navbar = ({ isAuthenticated = false }: NavbarProps) => {
   const pathname = usePathname()
-  const isAuthenticated = false
 
   const isActive = (path: string) => pathname === path
 
@@ -73,7 +76,7 @@ const Navbar = () => {
             Acerca de
           </Link>
           
-          {/* <ThemeSwitcher /> */}
+          <ThemeSwitcher />
         </nav>
       </div>
     </header>

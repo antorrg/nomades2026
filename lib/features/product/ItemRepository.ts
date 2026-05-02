@@ -1,10 +1,10 @@
 import { ScopedDrizzleRepository } from "@/lib/shared/repositories/BaseRepository";
-import { db } from '../../configs/database.js'
+import { db } from '../../configs/database'
 import { throwError, processAndThrow } from '../../configs/Errors/ErrorHandler'
 import { ErrorCode } from '../../configs/Errors/errorCode'
 import { eq, and  } from 'drizzle-orm'
-import { item as itemSchema } from '../../models/schemas.js'
-import { IItemRepository, IItem, ItemUpdate } from "./Product.interfaces.js";
+import { item as itemSchema } from '../../models/schemas'
+import { IItemRepository, IItem, ItemUpdate } from "./Product.interfaces";
 
 
 class ItemRepository implements IItemRepository{
